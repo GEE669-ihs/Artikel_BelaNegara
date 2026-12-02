@@ -158,11 +158,6 @@ export const articles: Article[] = [
         text: 'Kebugaran fisik dan ketahanan mental adalah modal dasar seorang pembela negara. Rasa lelah, haus, dan tekanan waktu melatih mahasiswa untuk tidak mudah menyerah di tengah jalan. Disiplin waktu dan kepatuhan pada instruksi regu menjadi cerminan kepatuhan pada hukum dan norma kemasyarakatan dalam kehidupan bernegara.',
       },
       {
-        type: 'image',
-        src: '/images/outbound-bela-negara-lapangan.jpg',
-        caption: 'Simulasi dinamika kelompok dan latihan kekompakan formasi regu di lapangan terbuka.',
-      },
-      {
         type: 'paragraph',
         text: 'Saat peluit tanda selesainya kegiatan ditiup dan seluruh peserta berkumpul dalam formasi lingkaran, keletihan fisik sirna berganti senyum kebanggaan. Tali persaudaraan yang terbangun di lapangan rumput terbukti jauh lebih rekat dibandingkan interaksi lewat layar ponsel pintar.',
       },
@@ -179,7 +174,7 @@ export const articles: Article[] = [
     category: 'Digital',
     date: '1 November 2026',
     readTime: '3 menit baca',
-    image: '/images/literasi-digital.jpg',
+    image: '/images/literasi-digital.svg',
     imageCaption: 'Ketajaman literasi digital dan verifikasi data menjadi benteng pertahanan intelektual mahasiswa di era luapan informasi.',
     excerpt: 'Menjaga kedaulatan bangsa hari ini tidak lagi sebatas menjaga perbatasan teritorial, melainkan juga menjaga ruang siber dari gempuran hoaks dan polarisasi sosial.',
     tags: ['Literasi Digital', 'Anti Hoaks', 'Keamanan Siber', 'Etika Bermedsos', 'Ruang Digital'],
@@ -325,7 +320,7 @@ export const articles: Article[] = [
     category: 'Lingkungan',
     date: '12 November 2026',
     readTime: '3 menit baca',
-    image: '/images/pangan-lokal.jpg',
+    image: '/images/pangan-lokal.svg',
     imageCaption: 'Pengembangan produk pangan lokal dan pertanian presisi berbasis teknologi sebagai pilar ketahanan pangan Indonesia.',
     excerpt: 'Ketergantungan pangan pada impor adalah ancaman nyata kedaulatan bangsa. Mahasiswa berinovasi mengangkat potensi komoditas pangan lokal sebagai benteng ketahanan nasional.',
     tags: ['Ketahanan Pangan', 'Inovasi Pertanian', 'Pangan Lokal', 'Kemandirian Bangsa'],
@@ -360,20 +355,20 @@ export const articles: Article[] = [
   },
   {
     id: 'menghidupkan-bhinneka-tunggal-ika',
-    slug: 'menghidupkan-bhinneka-tunggal-ika-di-kamar-kos-dan-ruang-diskusi-kampus',
-    title: 'Menghidupkan Bhinneka Tunggal Ika di Kamar Kos dan Ruang Diskusi Kampus',
+    slug: 'menghidupkan-bhinneka-tunggal-ika-di-ruang-diskusi-kampus',
+    title: 'Menghidupkan Bhinneka Tunggal Ika di Ruang Diskusi Kampus',
     category: 'Wawasan Kebangsaan',
     date: '5 November 2026',
     readTime: '3 menit baca',
-    image: '/images/kolaborasi-kebangsaan.jpg',
+    image: '/images/kolaborasi-kebangsaan.svg',
     imageCaption: 'Kolaborasi dan persaudaraan mahasiswa dari berbagai latar belakang budaya di ruang diskusi perkuliahan.',
-    excerpt: 'Surabaya sebagai kota pendidikan menjadi miniatur Indonesia. Di lingkungan indekos dan kerja kelompok kampus, toleransi dan solidaritas antar suku diuji dan dirawat setiap hari.',
-    tags: ['Bhinneka Tunggal Ika', 'Toleransi', 'Mahasiswa Rantau', 'Persatuan Nasional'],
+    excerpt: 'Surabaya sebagai kota pendidikan menjadi miniatur Indonesia. Di ruang diskusi dan kerja kelompok kampus, toleransi serta solidaritas antar latar belakang diuji dan dirawat setiap hari.',
+    tags: ['Bhinneka Tunggal Ika', 'Toleransi', 'Ruang Diskusi Kampus', 'Persatuan Nasional'],
     author: defaultAuthor,
     content: [
       {
         type: 'paragraph',
-        text: 'Kampus UPN "Veteran" Jawa Timur di Surabaya dihuni oleh ribuan mahasiswa yang datang dari berbagai pelosok tanah air: dari ujung barat Sumatra hingga tanah Papua. Keberagaman ini adalah kekayaan sekaligus ujian kedewasaan dalam berbangsa. Menghidupkan Bhinneka Tunggal Ika tidak cukup lewat hafalan teks undang-undang, melainkan diwujudkan dalam dinamika keseharian.',
+        text: 'Kampus UPN "Veteran" Jawa Timur di Surabaya dihuni oleh ribuan mahasiswa yang datang dari berbagai pelosok tanah air: dari ujung barat Sumatra hingga tanah Papua. Keberagaman ini adalah kekayaan sekaligus ujian kedewasaan dalam berbangsa. Menghidupkan Bhinneka Tunggal Ika tidak cukup lewat hafalan teks undang-undang, melainkan diwujudkan dalam dinamika keseharian di lingkungan akademik.',
       },
       {
         type: 'heading',
@@ -381,7 +376,7 @@ export const articles: Article[] = [
       },
       {
         type: 'paragraph',
-        text: 'Di dalam tugas kelompok perkuliahan dan pergaulan di rumah indekos, mahasiswa belajar beradaptasi dengan beragam dialek, adat istiadat, dan perspektif kultural. Kemampuan untuk menahan diri, menghargai perbedaan keyakinan saat jam ibadah tiba, dan saling membantu ketika ada rekan rantau yang sakit adalah bentuk solidaritas kebangsaan yang paling murni.',
+        text: 'Di dalam forum diskusi kelas dan pengerjaan tugas kelompok, mahasiswa belajar beradaptasi dengan beragam dialek, cara berpikir, dan perspektif kultural. Kemampuan untuk menyimak pendapat dengan kepala dingin, menghargai perbedaan keyakinan saat jeda ibadah tiba, dan saling membantu rekan satu tim yang mengalami kendala belajar merupakan bentuk solidaritas kebangsaan yang paling nyata.',
       },
       {
         type: 'quote',
@@ -394,7 +389,7 @@ export const articles: Article[] = [
       },
       {
         type: 'highlight',
-        text: 'Simpulan Kebangsaan: Merawat persatuan bangsa dimulai dari meja belajar dan lingkaran pertemanan kita. Menghargai kawan adalah bukti cinta tanah air yang tak terbantahkan.',
+        text: 'Simpulan Kebangsaan: Merawat persatuan bangsa dimulai dari ruang diskusi dan kolaborasi akademik kita. Menghargai pendapat serta latar belakang kawan adalah bukti cinta tanah air yang tak terbantahkan.',
       },
     ],
   },

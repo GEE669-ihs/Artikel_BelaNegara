@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { articles, getArticleBySlug } from '@/data/articles';
-import ReadingProgressBar from '@/components/ReadingProgressBar';
 import ShareButtons from '@/components/ShareButtons';
 import ArticleReader from '@/components/ArticleReader';
 
@@ -59,9 +58,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     .slice(0, 3);
 
   return (
-    <>
-      <ReadingProgressBar />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-16">
         {/* Navigation Link Back */}
         <div className="mb-8 print:hidden">
           <Link
@@ -175,8 +172,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </div>
             ))}
           </div>
-        </section>
-      </main>
-    </>
+      </section>
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://belanegara-media.vercel.app'),
@@ -36,6 +37,7 @@ export default function RootLayout({
   return (
     <html lang="id" className="scroll-smooth">
       <body className="min-h-screen flex flex-col bg-paper text-ink-900 selection:bg-bottle-200 selection:text-bottle-950">
+        <ReadingProgressBar />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
