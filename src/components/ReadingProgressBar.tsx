@@ -1,45 +1,59 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 export default function ReadingProgressBar() {
-  const [completion, setCompletion] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
+    let rafId = 0;
+
     const updateScrollCompletion = () => {
+      rafId = 0;
+      const el = barRef.current;
+      if (!el) return;
+
       const scrollHeight =
         document.documentElement.scrollHeight - window.innerHeight;
 
-      if (scrollHeight <= 0) {
-        setCompletion(0);
-        return;
-      }
+      const progress =
+        scrollHeight <= 0
+          ? 0
+          : Math.min(1, Math.max(0, window.scrollY / scrollHeight));
 
-      const progress = Math.min(
-        100,
-        Math.max(0, (window.scrollY / scrollHeight) * 100)
-      );
-      setCompletion(progress);
+      el.style.transform = `scaleX(${progress})`;
+      el.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateScrollCompletion);
     };
 
     updateScrollCompletion();
-    window.addEventListener('scroll', updateScrollCompletion, { passive: true });
-    window.addEventListener('resize', updateScrollCompletion, { passive: true });
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    window.visualViewport?.addEventListener('resize', onScrollOrResize, {
+      passive: true,
+    });
 
     return () => {
-      window.removeEventListener('scroll', updateScrollCompletion);
-      window.removeEventListener('resize', updateScrollCompletion);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+      window.visualViewport?.removeEventListener('resize', onScrollOrResize);
     };
   }, [pathname]);
 
   return (
     <div
-      className="fixed top-0 left-0 h-[3px] bg-bottle-900 z-50 pointer-events-none transition-[width] duration-150 ease-out motion-reduce:transition-none print:hidden"
-      style={{ width: `${completion}%` }}
+      ref={barRef}
+      className="fixed top-0 left-0 w-full h-[3px] bg-bottle-900 z-50 pointer-events-none origin-left will-change-transform print:hidden"
+      style={{ transform: 'scaleX(0)' }}
       role="progressbar"
-      aria-valuenow={Math.round(completion)}
+      aria-valuenow={0}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label="Progres gulir halaman"

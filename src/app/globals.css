@@ -22,6 +22,18 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Prevent dragging assets (images & SVGs) */
+img,
+svg {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.no-drag {
+  -webkit-user-drag: none;
+}
+
 /* Print styling */
 @media print {
   body {

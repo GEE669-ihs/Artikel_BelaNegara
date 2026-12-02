@@ -22,8 +22,8 @@ export default function ArticleCard({ article, priority = false }: ArticleCardPr
             <span className="text-ink-400">({article.readTime})</span>
           </div>
 
-          <h2 className="font-serif text-xl sm:text-[1.35rem] font-bold text-ink-900 leading-snug group-hover:text-bottle-800 transition-colors">
-            <Link href={`/artikel/${article.slug}`}>
+          <h2 className="font-serif text-xl sm:text-[1.35rem] font-bold text-ink-900 leading-snug group-hover:text-bottle-800 transition-colors no-drag">
+            <Link href={`/artikel/${article.slug}`} draggable={false} className="no-drag">
               {article.title}
             </Link>
           </h2>
@@ -45,12 +45,13 @@ export default function ArticleCard({ article, priority = false }: ArticleCardPr
 
         {/* Image Thumbnail */}
         <div className="w-full md:w-56 md:shrink-0 aspect-[16/10] relative rounded bg-bottle-50 border border-bottle-900/10 overflow-hidden">
-          <Link href={`/artikel/${article.slug}`}>
+          <Link href={`/artikel/${article.slug}`} draggable={false} className="no-drag">
             <Image
               src={article.image}
               alt={article.title}
               fill
               priority={priority}
+              draggable={false}
               sizes="(max-width: 768px) 100vw, 224px"
               className="object-cover group-hover:scale-105 transition-transform duration-500"
             />

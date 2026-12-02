@@ -14,7 +14,7 @@ export default function ArticleReader({ content }: ArticleReaderProps) {
             return (
               <h2
                 key={index}
-                className="font-serif font-bold text-2xl text-bottle-950 pt-6 pb-2 border-b border-bottle-900/10 mt-10"
+                className="font-serif font-bold text-2xl text-bottle-950 pt-6 pb-2 border-b border-bottle-900/10 mt-10 no-drag"
               >
                 {block.text}
               </h2>
@@ -53,6 +53,7 @@ export default function ArticleReader({ content }: ArticleReaderProps) {
                     src={block.src}
                     alt={block.caption || 'Dokumentasi kegiatan'}
                     fill
+                    draggable={false}
                     sizes="(max-width: 768px) 100vw, 768px"
                     className="object-cover"
                   />

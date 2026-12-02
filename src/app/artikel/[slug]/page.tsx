@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             Kategori: {article.category}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-bottle-950 leading-[1.2] mb-4">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-bottle-950 leading-[1.2] mb-4 no-drag">
             {article.title}
           </h1>
 
@@ -101,6 +101,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               alt={article.title}
               fill
               priority
+              draggable={false}
               sizes="(max-width: 768px) 100vw, 768px"
               className="object-cover"
             />
@@ -146,12 +147,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <div key={rel.id} className="group flex flex-col space-y-2.5">
                 <Link
                   href={`/artikel/${rel.slug}`}
-                  className="block relative aspect-[16/10] w-full rounded bg-bottle-50 border border-bottle-900/10 overflow-hidden"
+                  draggable={false}
+                  className="block relative aspect-[16/10] w-full rounded bg-bottle-50 border border-bottle-900/10 overflow-hidden no-drag"
                 >
                   <Image
                     src={rel.image}
                     alt={rel.title}
                     fill
+                    draggable={false}
                     sizes="(max-width: 640px) 100vw, 240px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -160,8 +163,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-bottle-800 block mb-1">
                     {rel.category}
                   </span>
-                  <h4 className="font-serif font-bold text-sm text-ink-900 group-hover:text-bottle-800 transition-colors leading-snug line-clamp-2">
-                    <Link href={`/artikel/${rel.slug}`}>
+                  <h4 className="font-serif font-bold text-sm text-ink-900 group-hover:text-bottle-800 transition-colors leading-snug line-clamp-2 no-drag">
+                    <Link href={`/artikel/${rel.slug}`} draggable={false} className="no-drag">
                       {rel.title}
                     </Link>
                   </h4>
